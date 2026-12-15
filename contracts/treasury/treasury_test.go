@@ -239,3 +239,15 @@ func TestConfigureWriteOnce(t *testing.T) {
 	s.e.NewInvoker(s.treasury, s.owner).InvokeFail(t, "write-once", "configure",
 		s.ftb.BytesBE(), s.gov.BytesBE(), s.reg.BytesBE())
 }
+
+// TestAttestMustMatchBoundHash is the T2 adversarial path: the auditor cannot attest a NEF
+// hash other than the one bound into the authorizing vote at CreateEscrow. The happy-path
+// attest then succeeds, proving the escrow was otherwise valid.
+func TestAttestMustMatchBoundHash(t *testing.T) {
+	s := setup(t)
+	id := s.create(t, 600, 3000, soak)
+	wrongHash := bytes.Repeat([]byte{0xcd}, 32)
+	s.e.NewInvoker(s.treasury, s.auditor).InvokeFail(t,
+		"does not match the escrow's bound hash", "attest", id, wrongHash)
+	s.e.NewInvoker(s.treasury, s.auditor).Invoke(t, stackitem.Null{}, "attest", id, testNefHash)
+}

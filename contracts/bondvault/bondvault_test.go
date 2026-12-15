@@ -222,3 +222,17 @@ func TestGuards(t *testing.T) {
 	s.e.NewInvoker(s.vault, s.owner).InvokeFail(t, "write-once", "configure", s.ftb.BytesBE(), s.gov.BytesBE())
 	s.e.NewInvoker(s.vault, s.stranger).InvokeFail(t, "only owner", "configure", s.ftb.BytesBE(), s.gov.BytesBE())
 }
+
+// TestConsumedGuard is the anti-replay path: a passed govID authorizes exactly one execution;
+// a second attempt with the same id faults on requireGov's consumed guard (parity with the
+// treasury suite; bondvault shares the identical requireGov).
+func TestConsumedGuard(t *testing.T) {
+	s := setup(t)
+	sub := s.subjectOf(t, "subjectForRegisterListing",
+		s.listed.BytesBE(), s.project.ScriptHash().BytesBE(), s.comp.ScriptHash().BytesBE())
+	id := s.govPass(t, sub)
+	s.e.NewInvoker(s.vault, s.stranger).Invoke(t, stackitem.Null{}, "registerListing",
+		id, s.listed.BytesBE(), s.project.ScriptHash().BytesBE(), s.comp.ScriptHash().BytesBE())
+	s.e.NewInvoker(s.vault, s.stranger).InvokeFail(t, "already executed", "registerListing",
+		id, s.listed.BytesBE(), s.project.ScriptHash().BytesBE(), s.comp.ScriptHash().BytesBE())
+}
