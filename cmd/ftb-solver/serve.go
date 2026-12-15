@@ -451,7 +451,7 @@ func (s *server) pastTimelock(ctx context.Context, l leg, tl int64) (bool, error
 	if err != nil {
 		return false, err
 	}
-	return int64(h) >= tl, nil
+	return int64(h) >= tl, nil // #nosec G115 -- h is the chain tip from l.height(); a block height, far below int64 max
 }
 
 // ---- helpers ----

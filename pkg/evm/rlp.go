@@ -12,10 +12,10 @@ func rlpStr(b []byte) []byte {
 		return []byte{b[0]}
 	}
 	if len(b) <= 55 {
-		return append([]byte{byte(0x80 + len(b))}, b...)
+		return append([]byte{byte(0x80 + len(b))}, b...) // #nosec G115 -- RLP short-string: len(b)<=55 here (guarded), 0x80+55=0xb7 fits a byte
 	}
 	lb := lenBytes(uint64(len(b)))
-	out := append([]byte{byte(0xb7 + len(lb))}, lb...)
+	out := append([]byte{byte(0xb7 + len(lb))}, lb...) // #nosec G115 -- RLP: len(lb)<=8 for a uint64 length, 0xb7+8=0xbf fits a byte
 	return append(out, b...)
 }
 
@@ -40,10 +40,10 @@ func rlpList(items ...[]byte) []byte {
 		payload = append(payload, it...)
 	}
 	if len(payload) <= 55 {
-		return append([]byte{byte(0xc0 + len(payload))}, payload...)
+		return append([]byte{byte(0xc0 + len(payload))}, payload...) // #nosec G115 -- RLP short-list: len(payload)<=55 here (guarded), 0xc0+55=0xf7 fits a byte
 	}
 	lb := lenBytes(uint64(len(payload)))
-	out := append([]byte{byte(0xf7 + len(lb))}, lb...)
+	out := append([]byte{byte(0xf7 + len(lb))}, lb...) // #nosec G115 -- RLP: len(lb)<=8 for a uint64 length, 0xf7+8=0xff fits a byte
 	return append(out, payload...)
 }
 

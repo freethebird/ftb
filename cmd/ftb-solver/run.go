@@ -187,6 +187,6 @@ func absTimelock(ctx context.Context, l leg, d time.Duration) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	abs, err := l.profile.TimelockHeight(int(h), d)
+	abs, err := l.profile.TimelockHeight(int(h), d) // #nosec G115 -- h is the chain tip from l.height(); a block height, far below int max (64-bit host)
 	return int64(abs), err
 }
