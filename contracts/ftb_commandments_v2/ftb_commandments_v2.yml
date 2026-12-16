@@ -1,0 +1,23 @@
+name: FtbCommandmentsV2
+safemethods:
+  - commandment
+  - count
+  - root
+  - entryCount
+  - pinnedBallot
+events:
+  - name: Inked
+    parameters:
+      - name: number
+        type: Integer
+      - name: winner
+        type: Integer
+      - name: ratified
+        type: String
+permissions:
+  - contract: '*'
+    methods:
+      - root
+      - endBlock
+      - numOptions
+      - tally
