@@ -73,3 +73,15 @@ Division of labor: I write, test, IAR, and rehearse (steps 1–4, all in-repo an
 
 ---
 *Commandments 4–7 delivery + living-ledger design v2. Genesis stays sealed; 4–7 are carved keyless; the growing ledger is a decided extensibility step, not a prerequisite.*
+
+## Deployed — MainNet, 2026-12-16
+
+`FtbCommandmentsV2` deployed and the four inks landed; keyless and immutable, no owner stored.
+- contract: `0xd6e237f32a96329e05102b2317382a10e4cab97e` (deployer `NbqbDM5mc3geMfmuq4ygbQjZHqbNKoiLRe`, the ballots' deployer)
+- deploy tx: `0xe21df6ca2cdc9f3b11e28427338d706d6735cbc796d79594a36b52e3f14a0578`
+- ink 4 (Neo X): `0x870fb194074516bfed0d2e83abce41e15f75f48b4be794515bc8df4a4db3cd1d`
+- ink 5 (prediction markets): `0x3dc19545e938f2c8ee9aad00e53fd058b5ac1895c2de9fabc9ae49bd130ec9e8`
+- ink 6 (perps/options): `0x020026d403d67acaef04a503909c9b4332cbf48423f5398f46351d08957b91ac`
+- ink 7 (cross-chain): `0xf6739e6c60b44dad6800fbf0a4227fb0eae2fd11a88c2adc1927b219e2c17b02`
+- verified on-chain: `Count() == 7`; `commandment(4)` decodes with winner = Approve.
+- canon: genesis 1-3 (`0x5d89ea321f6c0db71bcc91287c4f9fed8db59f6c`) + ledger 4-7 (`0xd6e237f32a96329e05102b2317382a10e4cab97e`). Front end reads both (web/js/mod-commandments.js, web/config.mainnet.js).

@@ -16,6 +16,7 @@ window.FTB_CONFIG = {
     gov:          '0x0000000000000000000000000000000000000000', // FtbGov deployed 0x277095a7bc8567b4040ecf7b6253767d1451192f; dark until the governance milestone (audit + soak + renounce)
     loanbook:     '0x19414f2c1b04bd2fd705d065887ec7cbdc244aaf', // FtbLoanBook - oracleless, keyless P2P term loans (no owner key)
     commandments: '0x5d89ea321f6c0db71bcc91287c4f9fed8db59f6c', // FtbCommandments - on-chain charter (inked + renounced 6 Nov, immutable)
+    commandmentsV2: '0xd6e237f32a96329e05102b2317382a10e4cab97e', // FtbCommandmentsV2 - keyless living ledger (commandments 4-7, inked 16 Dec 2026, immutable)
     // Discord bond system (deployed + configured 7 Nov 2026; governance = 2-of-3 multisig, ownerless):
     dbondvault: '0x62f9617a07903707b27bc2105bac4eade964d6a5', // FtbDiscordBond -- Discord entry-bond vault
     accusation: '0x1f3b7adcbe164278a7abbd94cca98700ec032e25', // FtbBondAccusation -- the bond's own dispute ballot
@@ -47,6 +48,7 @@ window.FTB_CONFIG = {
   // mainnet endpoints below are appended as dropdown fallbacks. served over Caddy TLS
   // at /rpc-mainnet so the deployed site reads it with no mixed content.
   rpcs: [
+    '/rpc-mainnet',
     'https://freethebird.co/rpc-mainnet'
   ],
 
@@ -70,8 +72,11 @@ window.FTB_CONFIG = {
   ],
 
   // live node health heartbeat: the node's /status.json, served by Caddy OUTSIDE the IPFS
-  // bundle (so it is live between deploys). Absolute, so mirrors read the node too.
-  statusUrl: 'https://freethebird.co/status.json',
+  // bundle (so it is live between deploys). Same-origin, so the site works from any address (domain, onion, mirror); the mirror count stays DHT-based.
+  statusUrl: '/status.json',
+  // gateway fallback: public IPFS gateways have no node, so the same-origin status 404s there;
+  // fall through to the node's own clearnet status (domain and onion always use same-origin, never this).
+  statusUrlFallback: 'https://freethebird.co/status.json',
 
   // the published migration proofs - the SAME pre-exploit snapshot binds MainNet:
   // same tree, same root, same electorate; the MainNet migrator is configured with it.
