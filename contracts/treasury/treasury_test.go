@@ -251,3 +251,14 @@ func TestAttestMustMatchBoundHash(t *testing.T) {
 		"does not match the escrow's bound hash", "attest", id, wrongHash)
 	s.e.NewInvoker(s.treasury, s.auditor).Invoke(t, stackitem.Null{}, "attest", id, testNefHash)
 }
+
+// TestRenounceFreezesOwner is the razor's keyless end state: the owner's only power was the
+// write-once Configure; after RenounceOwnership no owner action is possible, a second renounce
+// faults, and the vote-gated spending paths keep working.
+func TestRenounceFreezesOwner(t *testing.T) {
+	s := setup(t)
+	s.e.NewInvoker(s.treasury, s.other).InvokeFail(t, "only owner", "renounceOwnership")
+	s.e.NewInvoker(s.treasury, s.owner).Invoke(t, stackitem.Null{}, "renounceOwnership")
+	s.e.NewInvoker(s.treasury, s.owner).InvokeFail(t, "owner not set", "renounceOwnership")
+	s.create(t, 100, 3000, soak)
+}

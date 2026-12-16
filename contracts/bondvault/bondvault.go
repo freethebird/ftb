@@ -85,7 +85,8 @@ func Configure(ftb, gov interop.Hash160) {
 //     "whoever paid the first FTB", so a front-runner can no longer capture the refund.
 //   - BV-02 (slash-to-arbitrary): the slash destination is fixed here, declared publicly at
 //     registration, so a committee key can trigger a slash but cannot redirect its proceeds
-//     to itself at slash time. The sink may be neither the committee nor the project.
+//     at slash time. The sink is bound by the authorising vote, not a committee key, and is
+//     enforced to differ from the project (a slash must not refund the rugger).
 //
 // Committee only, one-time per token (a slashed or delisted token is finished — a new
 // listing is a new proposal with a fresh token record).
@@ -225,6 +226,15 @@ func Gov() interop.Hash160 {
 	return storage.Get(storage.GetContext(), keyGov).(interop.Hash160)
 }
 func Token() interop.Hash160 { return ftbHash() }
+
+// RenounceOwnership permanently drops the deploy owner. Its only power was the write-once
+// Configure; once bound, this leaves the contract with no owner key at all -- spending is
+// authorised only by a passed FtbGov vote. One-way: requireOwner faults on any later owner call.
+func RenounceOwnership() {
+	requireOwner()
+	storage.Delete(storage.GetContext(), keyOwner)
+	runtime.Notify("OwnershipRenounced")
+}
 
 // ---- helpers ----
 

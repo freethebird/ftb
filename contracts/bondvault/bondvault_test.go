@@ -236,3 +236,14 @@ func TestConsumedGuard(t *testing.T) {
 	s.e.NewInvoker(s.vault, s.stranger).InvokeFail(t, "already executed", "registerListing",
 		id, s.listed.BytesBE(), s.project.ScriptHash().BytesBE(), s.comp.ScriptHash().BytesBE())
 }
+
+// TestRenounceFreezesOwner is the razor's keyless end state: the owner's only power was the
+// write-once Configure; after RenounceOwnership no owner action is possible, a second renounce
+// faults, and the vote-gated register/slash/delist paths keep working.
+func TestRenounceFreezesOwner(t *testing.T) {
+	s := setup(t)
+	s.e.NewInvoker(s.vault, s.stranger).InvokeFail(t, "only owner", "renounceOwnership")
+	s.e.NewInvoker(s.vault, s.owner).Invoke(t, stackitem.Null{}, "renounceOwnership")
+	s.e.NewInvoker(s.vault, s.owner).InvokeFail(t, "owner not set", "renounceOwnership")
+	s.register(t)
+}

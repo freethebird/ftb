@@ -116,8 +116,8 @@ const minSoak = 5760
 // SetAuditor adds or removes an address from the registered auditor set (T1). Only an
 // enrolled auditor may be named on an escrow, and enrollment is a separate, evented,
 // in-the-open committee act — a puppet auditor cannot be conjured inside the same call that
-// funds the escrow. Committee only. (Binding this set to an on-chain ballot tally, so the
-// committee cannot self-enroll a confederate, is the Tier-3 governance-contract item.)
+// funds the escrow. Authorised by a passed FtbGov vote (requireGov), not a committee key, so a
+// confederate auditor cannot be self-enrolled.
 func SetAuditor(govID int, auditor interop.Hash160, enabled bool) {
 	if len(auditor) != 20 {
 		panic("auditor: bad address")
@@ -350,6 +350,15 @@ func Gov() interop.Hash160 {
 	return storage.Get(storage.GetContext(), keyGov).(interop.Hash160)
 }
 func Token() interop.Hash160 { return ftbHash() }
+
+// RenounceOwnership permanently drops the deploy owner. Its only power was the write-once
+// Configure; once bound, this leaves the contract with no owner key at all -- spending is
+// authorised only by a passed FtbGov vote. One-way: requireOwner faults on any later owner call.
+func RenounceOwnership() {
+	requireOwner()
+	storage.Delete(storage.GetContext(), keyOwner)
+	runtime.Notify("OwnershipRenounced")
+}
 
 // ---- helpers ----
 

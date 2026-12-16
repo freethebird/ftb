@@ -85,6 +85,8 @@ events:
         type: Hash160
       - name: amount
         type: Integer
+  - name: OwnershipRenounced
+    parameters: []
 permissions:
   - contract: '*'
     methods:

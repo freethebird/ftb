@@ -192,3 +192,13 @@ The in-house adversarial review of the renounce set (FtbGov + treasury + bondvau
 **Remaining for gate-2 sign-off:** the three owner decisions above (governance model, inert-owner posture, two stale comments).
 
 **Scope note:** the five cs-canon `ContractManagement.Update` sites are in the vendored **Flamingo AMM** (C#) — a separate Class-A upgrade-key item that cs-canon tracks non-failingly, NOT part of the FtbGov/dividends renounce set (the gate-2 IAR scope) or its NEF freeze (gate 4). The AMM's own freeze is a separate track toward the full keyless posture.
+
+## Owner's decisions — resolved by the razor (2026-12-16)
+
+Delegated to Occam's razor (parsimony + the milestone's keyless telos):
+
+1. **Governance model — KEEP as specced.** 1/6-of-staked-at-propose quorum + current-stake weight is the leanest coherent design, already built/tested/reproducible; a total-supply or time-averaged basis adds the assumption that idle holders belong in the quorum denominator, without a necessity. The low-stake-window property is the accepted cost of the simplest electorate. No change.
+2. **Inert owner — REMOVED.** A `keyOwner` that can do nothing is an entity without necessity and contradicts the milestone's "no owner key" statement. `RenounceOwnership` (via `storage.Delete(keyOwner)`; `requireOwner` already faults "owner not set" on a nil owner) added to treasury + bondvault → the whole gov/earn stack is now uniformly, provably keyless. The renounce sequence (E) gains two steps: `treasury.renounceOwnership` + `bondvault.renounceOwnership` after their bind-verify.
+3. **Comments — FIXED** (treasury `SetAuditor`, bondvault `Slash` sink) to the vote-gated reality.
+
+Tests: `TestRenounceFreezesOwner` added to both suites (non-owner faults, owner renounces, second renounce faults "owner not set", vote-gated spending survives). treasury + bondvault (and their `_r2` twins, same source) NEFs legitimately change → NEF_RELEASE to be re-recorded pre-freeze.
