@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%230a0a0a'%2F%3E%3Cpath%20d%3D'M4%2020%20Q11%208%2016%2015%20Q21%208%2028%2020'%20stroke%3D'%23ededed'%20stroke-width%3D'2.6'%20fill%3D'none'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="p2-shell.css">
 <link rel="stylesheet" href="node.css">
+<link rel="stylesheet" href="occam-theme.css">
 </head>
 <body>
 <header class="topbar">
@@ -69,6 +70,27 @@
       <p class="nd-sub">Host Free the Bird's app yourself. One small program pins the site and keeps a live copy on your machine -- one more place no one can take down. You support FTB directly, not a Neo chain node.</p>
     </div>
   </header>
+
+  <section class="nd-sec">
+    <h2 class="nd-h">Reach FTB from anywhere</h2>
+    <p class="nd-p">The app is content-addressed on IPFS, so its identity is the content, not any one address. The domain is just one door. Every address below serves the same verifiable app, and a machine-readable list lives at <a href="access-points.json">access-points.json</a>.</p>
+    <div class="nd-steps">
+      <div class="nd-step">
+        <div class="st-h"><span class="st-t">Web: domain and public gateways</span></div>
+        <pre class="cmd">https://freethebird.co
+https://ipfs.io/ipns/k51qzi5uqu5diamhszrr4bca4ncq45a5xcp0fsh2mvpy0namgg0m3h147f6cfq
+https://dweb.link/ipns/k51qzi5uqu5diamhszrr4bca4ncq45a5xcp0fsh2mvpy0namgg0m3h147f6cfq</pre>
+      </div>
+      <div class="nd-step">
+        <div class="st-h"><span class="st-t">Tor: onion, open in Tor Browser</span></div>
+        <pre class="cmd">http://whpnnsiqgosy3ri6ekixputq4nlkset7w54rx7j6popz7rjbto34nyad.onion</pre>
+      </div>
+    </div>
+    <div class="cx good">
+      <span class="cxl">Verify, do not trust</span>
+      The identity is the IPNS name <code>k51qzi5&#8230;h147f6cfq</code> and the content it resolves to. Any address that serves that content is the real FTB, and you can confirm it by resolving the IPNS or matching the CID, whichever door you came through.
+    </div>
+  </section>
 
   <section class="nd-sec">
     <h2 class="nd-h">What an FTB node is</h2>

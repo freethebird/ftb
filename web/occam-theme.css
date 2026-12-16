@@ -1,0 +1,50 @@
+/* ============================================================================
+   OCCAM THEME OVERRIDE for FTB  —  now the production look on MainNet and TestNet.
+   Re-maps FTB's dark "terminal" tokens to the Occam design system (light,
+   humanist, rounded). Loaded as a static <link> in every page head, both trees.
+   Cosmetic only — no layout or behaviour change. Drop the gate to promote.
+   — Xatoxi LTD 2026
+   ========================================================================== */
+:root, :root[data-theme="dark"] {
+  /* surfaces & ink: flip dark paper -> light paper */
+  --paper:#ffffff; --panel:#f6f7f9;
+  --ink:#15171a; --ink-2:#5b616b; --faint:#8b92a0;
+  --hair:#e7e9ee; --data-bd:#e7e9ee;
+  /* accents: muted, trustworthy */
+  --ok:#16a34a; --dn:#dc2626; --amber:#b45309; --rd:#dc2626;
+  /* hover/selection: inverted ink ground (Occam) */
+  --sel:#15171a; --sel-ink:#ffffff;
+  --keybg:#f6f7f9; --keyfg:#15171a;
+  color-scheme:light;
+}
+/* typography: humanist rounded sans for reading; monospace kept for addresses/keys */
+body {
+  font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.disp { font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; letter-spacing:-.01em; }
+.mono, .prov dd, .idstate, code, kbd, samp { font-family:var(--mono); }
+/* links: Occam ink, drop the terminal underline-border */
+a { border-bottom:0; color:var(--ink); }
+a:hover { background:transparent; color:var(--ink); text-decoration:underline; }
+/* controls: Occam rounding + soft hairline */
+button {
+  border:1px solid var(--hair); border-radius:13px; background:var(--paper); color:var(--ink);
+  font-family:inherit; transition:.15s;
+}
+button:hover:not(:disabled) { background:var(--panel); color:var(--ink); border-color:#c9cdd6; }
+#claim .go, button.primary { background:var(--ink); color:var(--paper); border-color:var(--ink); font-weight:600; }
+#claim .go:hover, button.primary:hover { background:var(--ink); color:var(--paper); opacity:.9; }
+textarea, input, select {
+  border:1px solid var(--hair); border-radius:10px; background:var(--paper); color:var(--ink); font-family:inherit;
+}
+textarea:focus, input:focus, select:focus { outline:none; border-color:var(--ink); }
+/* surfaces: rounded, soft */
+.prov, .entry, .crow, .claimstate, .witness, .vprov { border-radius:14px; }
+.prov { border-color:var(--hair); background:var(--panel); padding:15px 17px; }
+/* tags/pills: rounded, quiet */
+.tag { border-radius:999px; border-color:var(--hair); }
+.tag.pub { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.tag.sealed { border-color:var(--faint); color:var(--faint); }
+::selection { background:var(--sel); color:var(--sel-ink); }
+
